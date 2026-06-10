@@ -1,0 +1,11 @@
+logs/
+timings/
+genomes/
+mash_triangle/
+rapidnj/
+ss_db/
+.env
+.env.hpc
+*.out
+*.err
+*.log
