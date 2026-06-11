@@ -53,7 +53,7 @@ These must be installed separately. They are not included in this repository.
 
 | Tool              | Purpose                                                                    | Source                                                       |
 | ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| GenomeTester4     | k-mer creation and comparison (`glistmaker`, `glistcompare`, `glistquery`) | [GenomeTester4](https://github.com/bioinfo-ut/GenomeTester4) |
+| GenomeTester4     | k-mer creation and comparison (`glistmaker`, `glistcompare`, `glistquery`, `gdistribution`) | [GenomeTester4](https://github.com/bioinfo-ut/GenomeTester4) |
 | NCBI datasets CLI | RefSeq genome download                                                     | [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/)      |
 | Mash              | Similarity matrix computation                                              | [Mash](https://github.com/marbl/Mash)                        |
 | RapidNJ           | Phylogenetic tree construction                                             | [RapidNJ](https://birc.au.dk/software/rapidnj/)              |
@@ -76,9 +76,9 @@ Compile and install the GenomeTester4 binaries into the same directory as `build
 git clone https://github.com/bioinfo-ut/GenomeTester4.git
 cd GenomeTester4/src
 make
-cp glistmaker glistcompare glistquery ../../
+cp glistmaker glistcompare glistquery gdistribution ../../
 cd ../..
-chmod +x glistmaker glistcompare glistquery
+chmod +x glistmaker glistcompare glistquery gdistribution
 ```
 
 Make sure the remaining external tools — Mash, RapidNJ, and NCBI datasets CLI — are available on your `PATH`.
@@ -185,6 +185,8 @@ rm -rf $tmp_subroots
 This removes the directory in a single operation regardless of the number of files.
 
 The files `cov.R` and `oe.R` are unmodified StrainSeeker original files by Roosaare et al. 2017. They are included here for convenience so that the pipeline can be run from a single repository.
+
+This pipeline uses the StrainSeeker v1.2-compatible seeker.pl, which relies on gdistribution for k-mer frequency calculations. The gmer_counter and gmer_caller binaries required by StrainSeeker v1.5 are not needed.
 
 ## License and references
 
