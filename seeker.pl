@@ -639,7 +639,7 @@ add2time("Search process");
  ########### CLEANUP ##########
 ################################
 # Remove all unnecessary files #
-system "rm -rf $tmp_subroots/*";
+system "rm -rf $tmp_subroots";
 system "rm $seekerTemp\_$word.list";
 system "rm subwhite\_$seekerTemp\_$word.list";
 
